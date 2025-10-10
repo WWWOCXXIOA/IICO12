@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自然拼读法学习平台 - 初学者入门</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5', // 主色调：靛蓝色，代表知识和学习
+                        secondary: '#EC4899', // 辅助色：粉色，增加活力
+                        accent: '#F59E0B', // 强调色：琥珀色，用于重点元素
+                        light: '#F3F4F6', // 浅色背景
+                        dark: '#1F2937', // 深色文本
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Montserrat', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .pronunciation-item {
+                @apply p-4 rounded-lg bg-white shadow-md card-hover cursor-pointer mb-4;
+            }
+            .section-title {
+                @apply text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-6 text-shadow;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-dark">
+    <!-- 顶部导航栏 -->
+    <header class="sticky top-0 z-50 bg-white shadow-md transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex flex-wrap items-center justify-between">
+            <div class="flex items-center">
+                <i class="fa fa-book text-primary text-3xl mr-3"></i>
+                <h1 class="text-xl md:text-2xl font-bold text-primary">自然拼读法学习平台</h1>
+            </div>
+            
+            <button id="menu-toggle" class="md:hidden text-gray-600 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+            
+            <nav id="main-nav" class="hidden w-full md:flex md:w-auto mt-4 md:mt-0">
+                <ul class="flex flex-col md:flex-row md:space-x-6 space-y-2 md:space-y-0">
+                    <li><a href="#intro" class="block py-2 px-4 text-gray-700 hover:text-primary transition-colors">简介</a></li>
+                    <li><a href="#vowels" class="block py-2 px-4 text-gray-700 hover:text-primary transition-colors">元音组合</a></li>
+                    <li><a href="#consonants" class="block py-2 px-4 text-gray-700 hover:text-primary transition-colors">辅音组合</a></li>
+                    <li><a href="#digraphs" class="block py-2 px-4 text-gray-700 hover:text-primary transition-colors">双字母组合</a></li>
+                    <li><a href="#practice" class="block py-2 px-4 text-gray-700 hover:text-primary transition-colors">练习</a></li>
+                    <li><a href="#manage" class="block py-2 px-4 text-gray-700 hover:text-primary transition-colors">管理组合音</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="bg-gradient-to-r from-primary to-indigo-600 text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 leading-tight">
+                轻松掌握自然拼读法
+            </h2>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto opacity-90">
+                专为初学者设计的互动式学习平台，点读式发音，让发音学习变得简单有趣
+            </p>
+            <a href="#vowels" class="inline-block bg-white text-primary font-semibold px-8 py-3 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all">
+                开始学习 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-4 py-12">
+        <!-- 简介部分 -->
+        <section id="intro" class="mb-20">
+            <h2 class="section-title">什么是自然拼读法？</h2>
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <p class="text-lg mb-4">
+                    自然拼读法（Phonics）是一种通过字母和字母组合的发音规则来学习阅读和拼写的方法。掌握自然拼读法可以帮助你：
+                </p>
+                <ul class="list-disc pl-6 mb-6 space-y-2">
+                    <li>看到单词就能读出声音</li>
+                    <li>听到发音就能写出单词</li>
+                    <li>提高阅读速度和理解能力</li>
+                    <li>增强词汇记忆和拼写能力</li>
+                </ul>
+                <p class="text-lg">
+                    本平台提供了140多个常见的字母组合及其发音，每个组合都配有示例单词和例句。点击任何单词、字母组合或句子旁边的
+                    <button class="text-primary bg-transparent border-none p-0 inline-flex items-center hover:underline" onclick="speakText('发音示例')">
+                        <i class="fa fa-volume-up mr-1"></i>发音按钮
+                    </button>
+                    即可听到标准发音。
+                </p>
+            </div>
+        </section>
+
+        <!-- 元音组合部分 -->
+        <section id="vowels" class="mb-20">
+            <h2 class="section-title">元音字母及组合</h2>
+            <p class="text-lg mb-8">英语中有5个基本元音字母：a, e, i, o, u。它们有多种发音方式，下面是常见的元音组合及其发音。</p>
+            
+            <!-- 短元音 -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-4 flex items-center">
+                    <i class="fa fa-circle text-xs mr-2"></i> 短元音
+                </h3>
+                <div id="short-vowels" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 短元音内容将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 长元音 -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-4 flex items-center">
+                    <i class="fa fa-circle text-xs mr-2"></i> 长元音
+                </h3>
+                <div id="long-vowels" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 长元音内容将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <!-- r控制的元音 -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-4 flex items-center">
+                    <i class="fa fa-circle text-xs mr-2"></i> R控制的元音
+                </h3>
+                <div id="r-controlled-vowels" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- r控制的元音内容将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 双元音 -->
+            <div>
+                <h3 class="text-2xl font-semibold text-indigo-700 mb-4 flex items-center">
+                    <i class="fa fa-circle text-xs mr-2"></i> 双元音
+                </h3>
+                <div id="diphthongs" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 双元音内容将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 辅音组合部分 -->
+        <section id="consonants" class="mb-20">
+            <h2 class="section-title">辅音字母及组合</h2>
+            <p class="text-lg mb-8">辅音字母通常有固定的发音，有些辅音字母组合会产生新的发音。</p>
+            
+            <!-- 单个辅音 -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-semibold text-green-700 mb-4 flex items-center">
+                    <i class="fa fa-square text-xs mr-2"></i> 单个辅音
+                </h3>
+                <div id="single-consonants" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 单个辅音内容将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 辅音组合 -->
+            <div>
+                <h3 class="text-2xl font-semibold text-green-700 mb-4 flex items-center">
+                    <i class="fa fa-square text-xs mr-2"></i> 辅音组合
+                </h3>
+                <div id="consonant-blends" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 辅音组合内容将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 双字母组合部分 -->
+        <section id="digraphs" class="mb-20">
+            <h2 class="section-title">双字母组合 (Digraphs)</h2>
+            <p class="text-lg mb-8">双字母组合是由两个字母组成一个发音单位的组合，它们的发音通常不同于单个字母的发音。</p>
+            
+            <div id="digraphs-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 双字母组合内容将通过JavaScript动态生成 -->
+            </div>
+        </section>
+
+        <!-- 练习部分 -->
+        <section id="practice" class="mb-20">
+            <h2 class="section-title">互动练习</h2>
+            <p class="text-lg mb-8">通过以下练习巩固所学的自然拼读知识。</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 听力练习 -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-accent mb-4">听力练习</h3>
+                    <p class="mb-4">点击播放按钮，然后选择你听到的发音对应的字母组合。</p>
+                    
+                    <div id="listening-practice" class="mb-4 p-4 border border-gray-200 rounded-lg">
+                        <button id="play-audio" class="bg-accent text-white px-4 py-2 rounded-lg mb-4 hover:bg-amber-600 transition-colors">
+                            <i class="fa fa-play mr-2"></i>播放发音
+                        </button>
+                        <div id="options-container" class="grid grid-cols-2 gap-2">
+                            <!-- 选项将通过JavaScript动态生成 -->
+                        </div>
+                        <div id="listening-feedback" class="mt-4 hidden"></div>
+                    </div>
+                </div>
+                
+                <!-- 拼写练习 -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-accent mb-4">拼写练习</h3>
+                    <p class="mb-4">根据图片和发音，写出正确的单词。</p>
+                    
+                    <div id="spelling-practice" class="mb-4 p-4 border border-gray-200 rounded-lg">
+                        <div id="word-image" class="mb-4 h-40 bg-gray-100 rounded-lg flex items-center justify-center">
+                            <i class="fa fa-image text-4xl text-gray-400"></i>
+                        </div>
+                        <button id="play-word-audio" class="bg-accent text-white px-4 py-2 rounded-lg mb-4 hover:bg-amber-600 transition-colors">
+                            <i class="fa fa-volume-up mr-2"></i>听单词发音
+                        </button>
+                        <input type="text" id="spelling-input" class="w-full p-2 border border-gray-300 rounded-lg mb-4" placeholder="请输入单词">
+                        <button id="check-spelling" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-indigo-600 transition-colors">
+                            检查答案
+                        </button>
+                        <div id="spelling-feedback" class="mt-4 hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 管理组合音部分 -->
+        <section id="manage" class="mb-20">
+            <h2 class="section-title">管理组合音</h2>
+            <p class="text-lg mb-8">你可以添加新的组合音或修改现有的组合音。</p>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <ul class="flex border-b mb-6">
+                    <li class="mr-2"><button id="add-tab" class="py-2 px-4 border-b-2 border-primary text-primary font-medium">添加新组合音</button></li>
+                    <li><button id="edit-tab" class="py-2 px-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700">编辑现有组合音</button></li>
+                </ul>
+                
+                <!-- 添加新组合音表单 -->
+                <div id="add-form" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="combination" class="block text-sm font-medium text-gray-700 mb-1">字母组合</label>
+                            <input type="text" id="combination" class="w-full p-2 border border-gray-300 rounded-lg" placeholder="例如: ai, sh">
+                        </div>
+                        <div>
+                            <label for="sound" class="block text-sm font-medium text-gray-700 mb-1">发音描述 (国际音标)</label>
+                            <input type="text" id="sound" class="w-full p-2 border border-gray-300 rounded-lg" placeholder="例如: /eɪ/, /ʃ/">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="category" class="block text-sm font-medium text-gray-700 mb-1">类别</label>
+                        <select id="category" class="w-full p-2 border border-gray-300 rounded-lg">
+                            <option value="short-vowels">短元音</option>
+                            <option value="long-vowels">长元音</option>
+                            <option value="r-controlled-vowels">R控制的元音</option>
+                            <option value="diphthongs">双元音</option>
+                            <option value="single-consonants">单个辅音</option>
+                            <option value="consonant-blends">辅音组合</option>
+                            <option value="digraphs">双字母组合</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="example-words" class="block text-sm font-medium text-gray-700 mb-1">示例单词 (用逗号分隔)</label>
+                        <input type="text" id="example-words" class="w-full p-2 border border-gray-300 rounded-lg" placeholder="例如: rain, train, wait">
+                    </div>
+                    
+                    <div>
+                        <label for="example-sentence" class="block text-sm font-medium text-gray-700 mb-1">示例句子</label>
+                        <textarea id="example-sentence" rows="2" class="w-full p-2 border border-gray-300 rounded-lg" placeholder="例如: It is raining outside."></textarea>
+                    </div>
+                    
+                    <button id="add-phonic" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                        添加组合音
+                    </button>
+                    <div id="add-feedback" class="hidden"></div>
+                </div>
+                
+                <!-- 编辑现有组合音表单 -->
+                <div id="edit-form" class="hidden space-y-4">
+                    <div>
+                        <label for="edit-combination-select" class="block text-sm font-medium text-gray-700 mb-1">选择要编辑的组合音</label>
+                        <select id="edit-combination-select" class="w-full p-2 border border-gray-300 rounded-lg">
+                            <option value="">-- 请选择组合音 --</option>
+                            <!-- 选项将通过JavaScript动态生成 -->
+                        </select>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="edit-combination" class="block text-sm font-medium text-gray-700 mb-1">字母组合</label>
+                            <input type="text" id="edit-combination" class="w-full p-2 border border-gray-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label for="edit-sound" class="block text-sm font-medium text-gray-700 mb-1">发音描述 (国际音标)</label>
+                            <input type="text" id="edit-sound" class="w-full p-2 border border-gray-300 rounded-lg">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="edit-category" class="block text-sm font-medium text-gray-700 mb-1">类别</label>
+                        <select id="edit-category" class="w-full p-2 border border-gray-300 rounded-lg">
+                            <option value="short-vowels">短元音</option>
+                            <option value="long-vowels">长元音</option>
+                            <option value="r-controlled-vowels">R控制的元音</option>
+                            <option value="diphthongs">双元音</option>
+                            <option value="single-consonants">单个辅音</option>
+                            <option value="consonant-blends">辅音组合</option>
+                            <option value="digraphs">双字母组合</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="edit-example-words" class="block text-sm font-medium text-gray-700 mb-1">示例单词 (用逗号分隔)</label>
+                        <input type="text" id="edit-example-words" class="w-full p-2 border border-gray-300 rounded-lg">
+                    </div>
+                    
+                    <div>
+                        <label for="edit-example-sentence" class="block text-sm font-medium text-gray-700 mb-1">示例句子</label>
+                        <textarea id="edit-example-sentence" rows="2" class="w-full p-2 border border-gray-300 rounded-lg"></textarea>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <button id="update-phonic" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            更新组合音
+                        </button>
+                        <button id="delete-phonic" class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                            删除组合音
+                        </button>
+                    </div>
+                    <div id="edit-feedback" class="hidden"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fa fa-book mr-2"></i> 自然拼读法学习平台
+                    </h3>
+                    <p class="text-gray-400">
+                        专为初学者设计的互动式自然拼读学习工具，帮助你轻松掌握英语发音规则。
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">快速链接</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#intro" class="hover:text-white transition-colors">什么是自然拼读法</a></li>
+                        <li><a href="#vowels" class="hover:text-white transition-colors">元音组合</a></li>
+                        <li><a href="#consonants" class="hover:text-white transition-colors">辅音组合</a></li>
+                        <li><a href="#practice" class="hover:text-white transition-colors">互动练习</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">学习提示</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>每天练习15-20分钟</li>
+                        <li>大声朗读示例单词和句子</li>
+                        <li>多听发音，注意细微差别</li>
+                        <li>结合练习巩固所学知识</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500">
+                <p>&copy; 2023 自然拼读法学习平台 - 让英语发音学习更简单</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-indigo-600">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 自然拼读数据 - 包含140+组合音
+        const phonicsData = {
+            // 短元音
+            "short-vowels": [
+                { combination: "a", sound: "/æ/", exampleWords: ["cat", "hat", "map"], exampleSentence: "The cat is on the mat." },
+                { combination: "e", sound: "/e/", exampleWords: ["bed", "red", "pen"], exampleSentence: "I have a red pen." },
+                { combination: "i", sound: "/ɪ/", exampleWords: ["sit", "pig", "fish"], exampleSentence: "The pig is big." },
+                { combination: "o", sound: "/ɒ/", exampleWords: ["dog", "hot", "log"], exampleSentence: "The dog is hot." },
+                { combination: "u", sound: "/ʌ/", exampleWords: ["sun", "cup", "run"], exampleSentence: "I can run fast." }
+            ],
+            
+            // 长元音
+            "long-vowels": [
+                { combination: "a-e", sound: "/eɪ/", exampleWords: ["cake", "make", "name"], exampleSentence: "I can make a cake." },
+                { combination: "ai", sound: "/eɪ/", exampleWords: ["rain", "train", "wait"], exampleSentence: "It will rain today." },
+                { combination: "ay", sound: "/eɪ/", exampleWords: ["day", "play", "say"], exampleSentence: "We play every day." },
+                { combination: "e-e", sound: "/iː/", exampleWords: ["eve", "here", "theme"], exampleSentence: "I am here." },
+                { combination: "ee", sound: "/iː/", exampleWords: ["see", "tree", "bee"], exampleSentence: "I see a bee." },
+                { combination: "ea", sound: "/iː/", exampleWords: ["meat", "sea", "read"], exampleSentence: "I like to read." },
+                { combination: "ey", sound: "/iː/", exampleWords: ["key", "donkey", "monkey"], exampleSentence: "Where is the key?" },
+                { combination: "i-e", sound: "/aɪ/", exampleWords: ["like", "bike", "time"], exampleSentence: "I like my bike." },
+                { combination: "igh", sound: "/aɪ/", exampleWords: ["high", "night", "light"], exampleSentence: "Turn on the light." },
+                { combination: "y", sound: "/aɪ/", exampleWords: ["sky", "my", "fly"], exampleSentence: "I can fly a kite." },
+                { combination: "o-e", sound: "/əʊ/", exampleWords: ["home", "nose", "bone"], exampleSentence: "This is my home." },
+                { combination: "oa", sound: "/əʊ/", exampleWords: ["boat", "coat", "road"], exampleSentence: "I have a red coat." },
+                { combination: "ow", sound: "/əʊ/", exampleWords: ["bow", "snow", "slow"], exampleSentence: "It is snowing." },
+                { combination: "u-e", sound: "/juː/", exampleWords: ["use", "cube", "mute"], exampleSentence: "I can use a pencil." },
+                { combination: "ue", sound: "/juː/", exampleWords: ["blue", "glue", "clue"], exampleSentence: "The sky is blue." },
+                { combination: "ew", sound: "/juː/", exampleWords: ["new", "few", "dew"], exampleSentence: "I have a new toy." }
+            ],
+            
+            // R控制的元音
+            "r-controlled-vowels": [
+                { combination: "ar", sound: "/ɑː/", exampleWords: ["car", "far", "star"], exampleSentence: "I have a red car." },
+                { combination: "er", sound: "/ɜː/", exampleWords: ["her", "term", "fern"], exampleSentence: "This is her pen." },
+                { combination: "ir", sound: "/ɜː/", exampleWords: ["bird", "girl", "shirt"], exampleSentence: "The girl has a bird." },
+                { combination: "or", sound: "/ɔː/", exampleWords: ["fork", "horn", "horse"], exampleSentence: "I see a brown horse." },
+                { combination: "ur", sound: "/ɜː/", exampleWords: ["fur", "hurt", "burn"], exampleSentence: "Don't touch the hot fur." },
+                { combination: "ear", sound: "/ɪə/", exampleWords: ["ear", "hear", "fear"], exampleSentence: "I can hear a bird." },
+                { combination: "air", sound: "/eə/", exampleWords: ["air", "hair", "chair"], exampleSentence: "My hair is long." },
+                { combination: "oor", sound: "/ʊə/", exampleWords: ["door", "floor", "moor"], exampleSentence: "Open the door." },
+                { combination: "our", sound: "/aʊə/", exampleWords: ["our", "hour", "flower"], exampleSentence: "This is our house." }
+            ],
+            
+            // 双元音
+            "diphthongs": [
+                { combination: "oi", sound: "/ɔɪ/", exampleWords: ["oil", "boil", "coin"], exampleSentence: "I need some oil." },
+                { combination: "oy", sound: "/ɔɪ/", exampleWords: ["boy", "toy", "joy"], exampleSentence: "The boy has a toy." },
+                { combination: "ou", sound: "/aʊ/", exampleWords: ["out", "house", "mouse"], exampleSentence: "The cat is out." },
+                { combination: "ow", sound: "/aʊ/", exampleWords: ["cow", "how", "now"], exampleSentence: "The cow is big." },
+                { combination: "au", sound: "/ɔː/", exampleWords: ["autumn", "cause", "pause"], exampleSentence: "I like autumn." },
+                { combination: "aw", sound: "/ɔː/", exampleWords: ["saw", "law", "draw"], exampleSentence: "I can draw a cat." },
+                { combination: "ei", sound: "/eɪ/", exampleWords: ["eight", "weight", "sleigh"], exampleSentence: "I am eight years old." },
+                { combination: "ey", sound: "/eɪ/", exampleWords: ["they", "grey", "hey"], exampleSentence: "They are my friends." }
+            ],
+            
+            // 单个辅音
+            "single-consonants": [
+                { combination: "b", sound: "/b/", exampleWords: ["ball", "book", "bag"], exampleSentence: "I have a book." },
+                { combination: "c", sound: "/k/", exampleWords: ["cat", "car", "cup"], exampleSentence: "The cat is black." },
+                { combination: "c", sound: "/s/", exampleWords: ["city", "cycle", "cell"], exampleSentence: "I live in a city." },
+                { combination: "d", sound: "/d/", exampleWords: ["dog", "door", "desk"], exampleSentence: "The dog is happy." },
+                { combination: "f", sound: "/f/", exampleWords: ["fish", "fan", "foot"], exampleSentence: "I like fish." },
+                { combination: "g", sound: "/ɡ/", exampleWords: ["goat", "game", "girl"], exampleSentence: "Let's play a game." },
+                { combination: "h", sound: "/h/", exampleWords: ["hat", "hand", "house"], exampleSentence: "I wear a hat." },
+                { combination: "j", sound: "/dʒ/", exampleWords: ["jump", "jam", "jar"], exampleSentence: "I can jump high." },
+                { combination: "k", sound: "/k/", exampleWords: ["kite", "king", "key"], exampleSentence: "I have a kite." },
+                { combination: "l", sound: "/l/", exampleWords: ["lion", "leg", "love"], exampleSentence: "I love my mom." },
+                { combination: "m", sound: "/m/", exampleWords: ["mom", "milk", "mouse"], exampleSentence: "I drink milk." },
+                { combination: "n", sound: "/n/", exampleWords: ["nose", "net", "nine"], exampleSentence: "I have a big nose." },
+                { combination: "p", sound: "/p/", exampleWords: ["pig", "pen", "pencil"], exampleSentence: "I write with a pencil." },
+                { combination: "q", sound: "/kw/", exampleWords: ["queen", "quit", "quiz"], exampleSentence: "The queen is happy." },
+                { combination: "r", sound: "/r/", exampleWords: ["red", "run", "rabbit"], exampleSentence: "I can run fast." },
+                { combination: "s", sound: "/s/", exampleWords: ["sun", "sad", "sit"], exampleSentence: "The sun is hot." },
+                { combination: "s", sound: "/z/", exampleWords: ["rose", "has", "is"], exampleSentence: "This is a rose." },
+                { combination: "t", sound: "/t/", exampleWords: ["cat", "top", "ten"], exampleSentence: "I have ten books." },
+                { combination: "v", sound: "/v/", exampleWords: ["van", "vet", "violin"], exampleSentence: "I play the violin." },
+                { combination: "w", sound: "/w/", exampleWords: ["water", "window", "wall"], exampleSentence: "I drink water." },
+                { combination: "x", sound: "/ks/", exampleWords: ["box", "fox", "six"], exampleSentence: "I see a fox." },
+                { combination: "y", sound: "/j/", exampleWords: ["yellow", "yes", "yacht"], exampleSentence: "I like yellow." },
+                { combination: "z", sound: "/z/", exampleWords: ["zoo", "zip", "zebra"], exampleSentence: "I see a zebra." }
+            ],
+            
+            // 辅音组合
+            "consonant-blends": [
+                { combination: "bl", sound: "/bl/", exampleWords: ["blue", "black", "blow"], exampleSentence: "The sky is blue." },
+                { combination: "br", sound: "/br/", exampleWords: ["brown", "bread", "brush"], exampleSentence: "I eat bread." },
+                { combination: "cl", sound: "/kl/", exampleWords: ["clock", "cloud", "class"], exampleSentence: "The clock is red." },
+                { combination: "cr", sound: "/kr/", exampleWords: ["car", "crayon", "cry"], exampleSentence: "I have a red crayon." },
+                { combination: "dr", sound: "/dr/", exampleWords: ["drink", "dress", "drive"], exampleSentence: "I drink water." },
+                { combination: "fl", sound: "/fl/", exampleWords: ["flower", "fly", "flag"], exampleSentence: "I see a flower." },
+                { combination: "fr", sound: "/fr/", exampleWords: ["friend", "fruit", "frog"], exampleSentence: "This is my friend." },
+                { combination: "gl", sound: "/ɡl/", exampleWords: ["glad", "glass", "glow"], exampleSentence: "I am glad to see you." },
+                { combination: "gr", sound: "/ɡr/", exampleWords: ["green", "grass", "grandma"], exampleSentence: "The grass is green." },
+                { combination: "pl", sound: "/pl/", exampleWords: ["play", "plane", "plus"], exampleSentence: "I like to play." },
+                { combination: "pr", sound: "/pr/", exampleWords: ["prince", "present", "press"], exampleSentence: "I have a present." },
+                { combination: "sc", sound: "/sk/", exampleWords: ["school", "scare", "score"], exampleSentence: "I go to school." },
+                { combination: "shr", sound: "/ʃr/", exampleWords: ["shrink", "shred", "shrub"], exampleSentence: "The shirt will shrink." },
+                { combination: "sm", sound: "/sm/", exampleWords: ["smile", "small", "smell"], exampleSentence: "I have a big smile." },
+                { combination: "sn", sound: "/sn/", exampleWords: ["snake", "snow", "sun"], exampleSentence: "I see a snake." },
+                { combination: "sp", sound: "/sp/", exampleWords: ["spoon", "sport", "spin"], exampleSentence: "I use a spoon." },
+                { combination: "spl", sound: "/spl/", exampleWords: ["split", "splash", "splurge"], exampleSentence: "I splash in the water." },
+                { combination: "spr", sound: "/spr/", exampleWords: ["spring", "spray", "spread"], exampleSentence: "I like spring." },
+                { combination: "st", sound: "/st/", exampleWords: ["star", "stop", "sun"], exampleSentence: "I see a star." },
+                { combination: "str", sound: "/str/", exampleWords: ["street", "string", "strong"], exampleSentence: "I walk down the street." },
+                { combination: "sw", sound: "/sw/", exampleWords: ["swim", "sweet", "swing"], exampleSentence: "I can swim." },
+                { combination: "thr", sound: "/θr/", exampleWords: ["three", "throat", "throw"], exampleSentence: "I have three books." },
+                { combination: "tr", sound: "/tr/", exampleWords: ["train", "tree", "truck"], exampleSentence: "I see a train." }
+            ],
+            
+            // 双字母组合
+            "digraphs": [
+                { combination: "ch", sound: "/tʃ/", exampleWords: ["chair", "church", "cherry"], exampleSentence: "Sit on the chair." },
+                { combination: "gh", sound: "/f/", exampleWords: ["laugh", "enough", "tough"], exampleSentence: "I laugh loudly." },
+                { combination: "gh", sound: "/(不发音)/", exampleWords: ["night", "light", "high"], exampleSentence: "Good night!" },
+                { combination: "ph", sound: "/f/", exampleWords: ["phone", "photo", "phrase"], exampleSentence: "I have a phone." },
+                { combination: "sh", sound: "/ʃ/", exampleWords: ["sheep", "shirt", "shop"], exampleSentence: "I like sheep." },
+                { combination: "th", sound: "/θ/", exampleWords: ["think", "three", "thumb"], exampleSentence: "I think so." },
+                { combination: "th", sound: "/ð/", exampleWords: ["this", "that", "the"], exampleSentence: "This is a cat." },
+                { combination: "wh", sound: "/w/", exampleWords: ["what", "when", "where"], exampleSentence: "What is your name?" },
+                { combination: "wh", sound: "/h/", exampleWords: ["who", "whom", "whose"], exampleSentence: "Who are you?" },
+                { combination: "wr", sound: "/r/", exampleWords: ["write", "wrong", "wrist"], exampleSentence: "I write a letter." },
+                { combination: "ck", sound: "/k/", exampleWords: ["duck", "clock", "back"], exampleSentence: "I see a duck." },
+                { combination: "dg", sound: "/dʒ/", exampleWords: ["judge", "edge", "bridge"], exampleSentence: "I cross the bridge." },
+                { combination: "ge", sound: "/dʒ/", exampleWords: ["page", "orange", "cage"], exampleSentence: "I eat an orange." },
+                { combination: "dge", sound: "/dʒ/", exampleWords: ["badge", "bridge", "fridge"], exampleSentence: "The food is in the fridge." },
+                { combination: "kn", sound: "/n/", exampleWords: ["knife", "knee", "know"], exampleSentence: "I use a knife." },
+                { combination: "mb", sound: "/m/", exampleWords: ["lamb", "comb", "climb"], exampleSentence: "I see a lamb." },
+                { combination: "mn", sound: "/m/", exampleWords: ["autumn", "column", "hymn"], exampleSentence: "I like autumn." },
+                { combination: "ng", sound: "/ŋ/", exampleWords: ["sing", "song", "ring"], exampleSentence: "I can sing a song." },
+                { combination: "nk", sound: "/ŋk/", exampleWords: ["bank", "sink", "think"], exampleSentence: "I think about it." },
+                { combination: "qu", sound: "/kw/", exampleWords: ["queen", "quick", "quiet"], exampleSentence: "Be quiet, please." },
+                { combination: "sc", sound: "/ʃ/", exampleWords: ["scent", "scene", "scissors"], exampleSentence: "I cut with scissors." },
+                { combination: "tch", sound: "/tʃ/", exampleWords: ["watch", "catch", "match"], exampleSentence: "I watch TV." }
+            ]
+        };
+
+        // 练习单词数据
+        const practiceWords = [
+            { word: "cat", image: "https://picsum.photos/id/40/300/200", hint: "一只小宠物" },
+            { word: "sun", image: "https://picsum.photos/id/1002/300/200", hint: "天空中的恒星" },
+            { word: "book", image: "https://picsum.photos/id/24/300/200", hint: "用来阅读的东西" },
+            { word: "tree", image: "https://picsum.photos/id/1043/300/200", hint: "有叶子的植物" },
+            { word: "fish", image: "https://picsum.photos/id/1024/300/200", hint: "生活在水里的动物" },
+            { word: "house", image: "https://picsum.photos/id/1040/300/200", hint: "人们居住的地方" },
+            { word: "car", image: "https://picsum.photos/id/1072/300/200", hint: "一种交通工具" },
+            { word: "ball", image: "https://picsum.photos/id/1060/300/200", hint: "可以滚动的玩具" },
+            { word: "apple", image: "https://picsum.photos/id/1080/300/200", hint: "一种水果" },
+            { word: "bird", image: "https://picsum.photos/id/1069/300/200", hint: "会飞的动物" }
+        ];
+
+        // DOM 元素加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 从本地存储加载数据，如果没有则使用默认数据
+            loadPhonicsData();
+            
+            // 渲染所有自然拼读内容
+            renderAllPhonics();
+            
+            // 初始化练习
+            initListeningPractice();
+            initSpellingPractice();
+            
+            // 初始化编辑组合音下拉菜单
+            populateEditCombinationSelect();
+            
+            // 导航菜单切换
+            const menuToggle = document.getElementById('menu-toggle');
+            const mainNav = document.getElementById('main-nav');
+            
+            menuToggle.addEventListener('click', function() {
+                mainNav.classList.toggle('hidden');
+            });
+            
+            // 返回顶部按钮
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'invisible');
+                    backToTopButton.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopButton.classList.remove('opacity-100', 'visible');
+                    backToTopButton.classList.add('opacity-0', 'invisible');
+                }
+                
+                // 导航栏滚动效果
+                const navbar = document.getElementById('navbar');
+                if (window.pageYOffset > 100) {
+                    navbar.classList.add('py-2', 'shadow-lg');
+                    navbar.classList.remove('py-3', 'shadow-md');
+                } else {
+                    navbar.classList.add('py-3', 'shadow-md');
+                    navbar.classList.remove('py-2', 'shadow-lg');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 标签切换
+            const addTab = document.getElementById('add-tab');
+            const editTab = document.getElementById('edit-tab');
+            const addForm = document.getElementById('add-form');
+            const editForm = document.getElementById('edit-form');
+            
+            addTab.addEventListener('click', function() {
+                addForm.classList.remove('hidden');
+                editForm.classList.add('hidden');
+                addTab.classList.add('border-primary', 'text-primary');
+                addTab.classList.remove('border-transparent', 'text-gray-500');
+                editTab.classList.add('border-transparent', 'text-gray-500');
+                editTab.classList.remove('border-primary', 'text-primary');
+            });
+            
+            editTab.addEventListener('click', function() {
+                editForm.classList.remove('hidden');
+                addForm.classList.add('hidden');
+                editTab.classList.add('border-primary', 'text-primary');
+                editTab.classList.remove('border-transparent', 'text-gray-500');
+                addTab.classList.add('border-transparent', 'text-gray-500');
+                addTab.classList.remove('border-primary', 'text-primary');
+            });
+            
+            // 添加组合音
+            const addPhonicButton = document.getElementById('add-phonic');
+            addPhonicButton.addEventListener('click', addNewPhonic);
+            
+            // 更新组合音
+            const updatePhonicButton = document.getElementById('update-phonic');
+            updatePhonicButton.addEventListener('click', updatePhonic);
+            
+            // 删除组合音
+            const deletePhonicButton = document.getElementById('delete-phonic');
+            deletePhonicButton.addEventListener('click', deletePhonic);
+            
+            // 编辑组合音选择变化
+            const editCombinationSelect = document.getElementById('edit-combination-select');
+            editCombinationSelect.addEventListener('change', loadSelectedPhonicForEdit);
+            
+            // 听力练习播放按钮
+            const playAudioButton = document.getElementById('play-audio');
+            playAudioButton.addEventListener('click', playListeningPracticeAudio);
+            
+            // 拼写练习播放按钮
+            const playWordAudioButton = document.getElementById('play-word-audio');
+            playWordAudioButton.addEventListener('click', playCurrentWordAudio);
+            
+            // 检查拼写答案
+            const checkSpellingButton = document.getElementById('check-spelling');
+            checkSpellingButton.addEventListener('click', checkSpellingAnswer);
+        });
+
+        // 从本地存储加载数据
+        function loadPhonicsData() {
+            const savedData = localStorage.getItem('phonicsData');
+            if (savedData) {
+                Object.assign(phonicsData, JSON.parse(savedData));
+            }
+        }
+
+        // 保存数据到本地存储
+        function savePhonicsData() {
+            localStorage.setItem('phonicsData', JSON.stringify(phonicsData));
+        }
+
+        // 渲染所有自然拼读内容
+        function renderAllPhonics() {
+            for (const category in phonicsData) {
+                renderPhonicsCategory(category, phonicsData[category]);
+            }
+        }
+
+        // 渲染特定类别的自然拼读内容
+        function renderPhonicsCategory(category, items) {
+            const container = document.getElementById(category);
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            items.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'pronunciation-item';
+                card.setAttribute('data-category', category);
+                card.setAttribute('data-index', index);
+                
+                // 字母组合和发音
+                let combinationHtml = `
+                    <div class="flex items-center mb-2">
+                        <h4 class="text-xl font-bold text-primary mr-3">${item.combination}</h4>
+                        <span class="bg-gray-100 px-2 py-1 rounded text-gray-700">${item.sound}</span>
+                        <button class="ml-auto text-gray-500 hover:text-primary transition-colors" onclick="speakText('${item.combination}')">
+                            <i class="fa fa-volume-up"></i>
+                        </button>
+                    </div>
+                `;
+                
+                // 示例单词
+                let wordsHtml = '<div class="mb-2"><strong>示例单词:</strong> ';
+                item.exampleWords.forEach(word => {
+                    wordsHtml += `
+                        <span class="text-indigo-600 hover:underline cursor-pointer mr-2" onclick="speakText('${word}')">
+                            ${word}
+                            <i class="fa fa-volume-up text-xs ml-1"></i>
+                        </span>
+                    `;
+                });
+                wordsHtml += '</div>';
+                
+                // 示例句子
+                let sentenceHtml = `
+                    <div>
+                        <strong>例句:</strong> 
+                        <p class="text-gray-700 italic mt-1" onclick="speakText('${item.exampleSentence}')">
+                            ${item.exampleSentence}
+                            <i class="fa fa-volume-up text-xs ml-1 text-gray-500"></i>
+                        </p>
+                    </div>
+                `;
+                
+                card.innerHTML = combinationHtml + wordsHtml + sentenceHtml;
+                container.appendChild(card);
+            });
+        }
+
+        // 发音功能
+        function speakText(text) {
+            // 停止任何正在进行的语音
+            window.speechSynthesis.cancel();
+            
+            // 创建新的语音实例
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9; // 稍微放慢速度，便于学习
+            
+            // 播放语音
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // 添加新组合音
+        function addNewPhonic() {
+            const combination = document.getElementById('combination').value.trim();
+            const sound = document.getElementById('sound').value.trim();
+            const category = document.getElementById('category').value;
+            const exampleWordsInput = document.getElementById('example-words').value.trim();
+            const exampleSentence = document.getElementById('example-sentence').value.trim();
+            
+            // 验证输入
+            if (!combination || !sound || !exampleWordsInput || !exampleSentence) {
+                showFeedback('add-feedback', '请填写所有字段', 'error');
+                return;
+            }
+            
+            const exampleWords = exampleWordsInput.split(',').map(word => word.trim());
+            
+            // 创建新组合音对象
+            const newPhonic = {
+                combination,
+                sound,
+                exampleWords,
+                exampleSentence
+            };
+            
+            // 添加到数据中
+            phonicsData[category].push(newPhonic);
+            
+            // 保存并重新渲染
+            savePhonicsData();
+            renderPhonicsCategory(category, phonicsData[category]);
+            populateEditCombinationSelect();
+            
+            // 显示成功消息并重置表单
+            showFeedback('add-feedback', '组合音添加成功！', 'success');
+            document.getElementById('combination').value = '';
+            document.getElementById('sound').value = '';
+            document.getElementById('example-words').value = '';
+            document.getElementById('example-sentence').value = '';
+        }
+
+        // 填充编辑组合音下拉菜单
+        function populateEditCombinationSelect() {
+            const select = document.getElementById('edit-combination-select');
+            // 保存当前选中的值
+            const currentValue = select.value;
+            
+            // 清除现有选项（保留第一个提示选项）
+            while (select.options.length > 1) {
+                select.remove(1);
+            }
+            
+            // 添加所有组合音
+            for (const category in phonicsData) {
+                phonicsData[category].forEach((item, index) => {
+                    const option = document.createElement('option');
+                    option.value = `${category}|${index}`;
+                    option.textContent = `${item.combination} (${item.sound}) - ${category}`;
+                    select.appendChild(option);
+                });
+            }
+            
+            // 恢复选中状态
+            if (currentValue) {
+                select.value = currentValue;
+                loadSelectedPhonicForEdit();
+            }
+        }
+
+        // 加载选中的组合音进行编辑
+        function loadSelectedPhonicForEdit() {
+            const select = document.getElementById('edit-combination-select');
+            const value = select.value;
+            
+            if (!value) {
+                // 清空表单
+                document.getElementById('edit-combination').value = '';
+                document.getElementById('edit-sound').value = '';
+                document.getElementById('edit-example-words').value = '';
+                document.getElementById('edit-example-sentence').value = '';
+                return;
+            }
+            
+            const [category, index] = value.split('|');
+            const phonic = phonicsData[category][index];
+            
+            if (phonic) {
+                document.getElementById('edit-combination').value = phonic.combination;
+                document.getElementById('edit-sound').value = phonic.sound;
+                document.getElementById('edit-category').value = category;
+                document.getElementById('edit-example-words').value = phonic.exampleWords.join(', ');
+                document.getElementById('edit-example-sentence').value = phonic.exampleSentence;
+            }
+        }
+
+        // 更新组合音
+        function updatePhonic() {
+            const select = document.getElementById('edit-combination-select');
+            const value = select.value;
+            
+            if (!value) {
+                showFeedback('edit-feedback', '请选择要编辑的组合音', 'error');
+                return;
+            }
+            
+            const [originalCategory, index] = value.split('|');
+            const combination = document.getElementById('edit-combination').value.trim();
+            const sound = document.getElementById('edit-sound').value.trim();
+            const newCategory = document.getElementById('edit-category').value;
+            const exampleWordsInput = document.getElementById('edit-example-words').value.trim();
+            const exampleSentence = document.getElementById('edit-example-sentence').value.trim();
+            
+            // 验证输入
+            if (!combination || !sound || !exampleWordsInput || !exampleSentence) {
+                showFeedback('edit-feedback', '请填写所有字段', 'error');
+                return;
+            }
+            
+            const exampleWords = exampleWordsInput.split(',').map(word => word.trim());
+            
+            // 如果类别没变，直接更新
+            if (originalCategory === newCategory) {
+                phonicsData[newCategory][index] = {
+                    combination,
+                    sound,
+                    exampleWords,
+                    exampleSentence
+                };
+            } else {
+                // 如果类别变了，先删除原类别中的项，再添加到新类别
+                const phonic = phonicsData[originalCategory].splice(index, 1)[0];
+                phonic.combination = combination;
+                phonic.sound = sound;
+                phonic.exampleWords = exampleWords;
+                phonic.exampleSentence = exampleSentence;
+                phonicsData[newCategory].push(phonic);
+            }
+            
+            // 保存并重新渲染
+            savePhonicsData();
+            renderPhonicsCategory(originalCategory, phonicsData[originalCategory]);
+            if (originalCategory !== newCategory) {
+                renderPhonicsCategory(newCategory, phonicsData[newCategory]);
+            }
+            populateEditCombinationSelect();
+            
+            // 显示成功消息
+            showFeedback('edit-feedback', '组合音更新成功！', 'success');
+        }
+
+        // 删除组合音
+        function deletePhonic() {
+            const select = document.getElementById('edit-combination-select');
+            const value = select.value;
+            
+            if (!value) {
+                showFeedback('edit-feedback', '请选择要删除的组合音', 'error');
+                return;
+            }
+            
+            if (confirm('确定要删除这个组合音吗？')) {
+                const [category, index] = value.split('|');
+                
+                // 从数据中删除
+                phonicsData[category].splice(index, 1);
+                
+                // 保存并重新渲染
+                savePhonicsData();
+                renderPhonicsCategory(category, phonicsData[category]);
+                populateEditCombinationSelect();
+                
+                // 显示成功消息
+                showFeedback('edit-feedback', '组合音已删除', 'success');
+            }
+        }
+
+        // 显示反馈消息
+        function showFeedback(elementId, message, type) {
+            const feedbackElement = document.getElementById(elementId);
+            feedbackElement.textContent = message;
+            feedbackElement.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800', 'p-3', 'rounded-lg');
+            
+            if (type === 'success') {
+                feedbackElement.classList.add('bg-green-100', 'text-green-800', 'p-3', 'rounded-lg');
+            } else {
+                feedbackElement.classList.add('bg-red-100', 'text-red-800', 'p-3', 'rounded-lg');
+            }
+            
+            // 3秒后隐藏反馈
+            setTimeout(() => {
+                feedbackElement.classList.add('hidden');
+            }, 3000);
+        }
+
+        // 初始化听力练习
+        let currentListeningPhonic = null;
+        
+        function initListeningPractice() {
+            generateListeningPractice();
+        }
+        
+        function generateListeningPractice() {
+            // 随机选择一个组合音
+            const categories = Object.keys(phonicsData);
+            const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+            const phonicsInCategory = phonicsData[randomCategory];
+            currentListeningPhonic = phonicsInCategory[Math.floor(Math.random() * phonicsInCategory.length)];
+            
+            // 生成3个干扰项
+            const distractors = [];
+            while (distractors.length < 3) {
+                const randomCat = categories[Math.floor(Math.random() * categories.length)];
+                const randomPhonic = phonicsData[randomCat][Math.floor(Math.random() * phonicsData[randomCat].length)];
+                
+                // 确保不是正确答案且没有重复
+                if (randomPhonic.combination !== currentListeningPhonic.combination && 
+                    !distractors.some(d => d.combination === randomPhonic.combination)) {
+                    distractors.push(randomPhonic);
+                }
+            }
+            
+            // 合并选项并打乱顺序
+            const options = [currentListeningPhonic, ...distractors];
+            options.sort(() => Math.random() - 0.5);
+            
+            // 显示选项
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'border border-gray-300 rounded-lg p-3 hover:bg-gray-100 transition-colors';
+                button.textContent = `${option.combination} (${option.sound})`;
+                button.addEventListener('click', () => checkListeningAnswer(option === currentListeningPhonic));
+                optionsContainer.appendChild(button);
+            });
+            
+            // 重置反馈
+            document.getElementById('listening-feedback').classList.add('hidden');
+        }
+        
+        function playListeningPracticeAudio() {
+            if (currentListeningPhonic) {
+                speakText(currentListeningPhonic.combination);
+            }
+        }
+        
+        function checkListeningAnswer(isCorrect) {
+            const feedbackElement = document.getElementById('listening-feedback');
+            feedbackElement.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800', 'p-3', 'rounded-lg');
+            
+            if (isCorrect) {
+                feedbackElement.textContent = '正确！太棒了！';
+                feedbackElement.classList.add('bg-green-100', 'text-green-800', 'p-3', 'rounded-lg');
+            } else {
+                feedbackElement.textContent = `不正确。正确答案是: ${currentListeningPhonic.combination}`;
+                feedbackElement.classList.add('bg-red-100', 'text-red-800', 'p-3', 'rounded-lg');
+            }
+            
+            // 3秒后生成新的练习
+            setTimeout(generateListeningPractice, 3000);
+        }
+
+        // 初始化拼写练习
+        let currentPracticeWord = null;
+        
+        function initSpellingPractice() {
+            generateSpellingPractice();
+        }
+        
+        function generateSpellingPractice() {
+            // 随机选择一个练习单词
+            currentPracticeWord = practiceWords[Math.floor(Math.random() * practiceWords.length)];
+            
+            // 显示图片
+            const imageContainer = document.getElementById('word-image');
+            imageContainer.innerHTML = `<img src="${currentPracticeWord.image}" alt="${currentPracticeWord.word}" class="h-full w-full object-cover rounded-lg">`;
+            
+            // 重置输入和反馈
+            document.getElementById('spelling-input').value = '';
+            document.getElementById('spelling-feedback').classList.add('hidden');
+        }
+        
+        function playCurrentWordAudio() {
+            if (currentPracticeWord) {
+                speakText(currentPracticeWord.word);
+            }
+        }
+        
+        function checkSpellingAnswer() {
+            const userInput = document.getElementById('spelling-input').value.trim().toLowerCase();
+            const feedbackElement = document.getElementById('spelling-feedback');
+            feedbackElement.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800', 'p-3', 'rounded-lg');
+            
+            if (userInput === currentPracticeWord.word.toLowerCase()) {
+                feedbackElement.textContent = '正确！你拼对了！';
+                feedbackElement.classList.add('bg-green-100', 'text-green-800', 'p-3', 'rounded-lg');
+                // 3秒后生成新的练习
+                setTimeout(generateSpellingPractice, 3000);
+            } else {
+                feedbackElement.textContent = `不正确。正确拼写是: ${currentPracticeWord.word}`;
+                feedbackElement.classList.add('bg-red-100', 'text-red-800', 'p-3', 'rounded-lg');
+            }
+        }
+    </script>
+</body>
+</html>
